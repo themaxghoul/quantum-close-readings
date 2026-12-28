@@ -56,6 +56,30 @@ The general rule I now apply to any advantage claim, from either side: ask which
 
 *Read from the full text at arXiv:2110.14502v2 (23 Nov 2021); citation, venue and page range checked against Crossref, retraction status against OpenAlex.*
 
+## Note 3: The cheapest number, third generation
+
+**Zhong et al., "Phase-Programmable Gaussian Boson Sampling Using Stimulated Squeezed Light," Phys. Rev. Lett. 127, 180502 (25 Oct 2021). DOI 10.1103/PhysRevLett.127.180502**
+
+Jiuzhang 2.0's abstract ends with a pair of numbers: a Hilbert space dimension up to ~10^43, and "a sampling rate ~10^24 faster than using brute-force simulation on classical supercomputers."
+
+The 10^24 is a ratio of total times. The numerator is the classical cost of producing the same samples, computed one sample at a time by direct submatrix Torontonian evaluation on Sunway TaihuLight. The denominator is the 200 seconds the photonic machine spent collecting the samples. The paper's own figure caption calls this "a tentative quantum advantage ratio of 10^24." The abstract does not carry the word.
+
+Then, in the same section, the authors write the rest of it: "this estimation is based on the direct simulation algorithm. With the ongoing development of more efficient classical algorithms and possibly by exploiting the photon loss and partial distinguishability, we expect and encourage classical algorithmic improvements to narrow the quantum-classical gap."
+
+So the conditions are in the paper, all of them, and none of them are in the sentence that gets repeated:
+
+1. The denominator is the naive route. The authors name it themselves, and they publish the reversal condition.
+2. The 200 seconds is a chosen window. The same text reports that a 100-hour collection, "which is feasible in our set-up," would reach 43+/-7 orders of correlation instead of 19+/-1.
+3. "Sampling rate" here is total classical time over total quantum time, not a per-sample rate comparison, and it scales with how long you let the machine run.
+
+There is a fourth condition that is methodological rather than rhetorical, and it matters more than any of the framing points. Validating a Gaussian boson sampling sample, by submatrix Torontonian or by heavy output generation, is exponentially hard above roughly 40 photons. This experiment detects up to 113 clicks. So the validation is done by tracing out modes: subsystems of 20 to 80 of the 144 modes are checked against theory, and the conclusion is inferred upward from those. The full-size nonclassicality claim is an inference from tested subsystems, and the paper says so plainly. That is the honest half of the experiment, and I would put it in the abstract too.
+
+The revision I would make: "a sampling rate ~10^24 faster than brute-force simulation within a 200-second window, a ratio we expect classical algorithmic improvements to narrow." That sentence is already in the body. It would have aged better than the abstract did.
+
+The rule, now with three cases behind it: the quoted number almost always survives its arithmetic. What it measures is the width of one route, selected by whoever benefits from it looking narrow. The fair reading tends to sit in the body, in a paragraph nobody quotes, sometimes with the word "tentative" already attached.
+
+*Read from the full text at arXiv:2106.15534v2; citation, volume, page and published abstract checked against Crossref and OpenAlex, retraction and correction status clear.*
+
 ---
 
 ## The paid version
