@@ -28,6 +28,32 @@ It is one number out of a spread. The paper prices two accepted classical algori
 3. *Read from the full text at arXiv:2106.14734 (29 June 2021); citation and abstract checked against the published PRL record, with retraction and correction status checked against Crossref and OpenAlex.*
 ---
 
+## Note 2: The cheapest number travels in both directions
+
+**Liu et al., "Closing the 'Quantum Supremacy' Gap: Achieving Real-Time Simulation of a Random Quantum Circuit Using a New Sunway Supercomputer," Proceedings of SC21, pp. 1-12 (13 Nov 2021). DOI 10.1145/3458817.3487399**
+
+This is the classical reply. It is the paper that made a supercomputer reproduce Google's 2019 Sycamore sampling task in the time scale of seconds, and it makes its point with the same move Note 1 caught on the quantum side: quote the ratio against the weakest baseline still standing.
+
+The abstract sentence is "reduces the simulation sampling time of Google Sycamore to 304 seconds, from the previously claimed 10,000 years." Every word of that is true. The 10,000 years is Google's own 2019 estimate for one million samples at 0.2% XEB fidelity. But IBM had already cut that estimate to a few days within weeks of the announcement, and the Sunway paper's own comparison table lists IBM's 2.55 days. So 304 seconds is being measured against a number the authors know is out of date, and the table that shows it is four pages later.
+
+What actually ran in those 304 seconds is narrower than the abstract implies:
+
+- 2^21 correlated amplitudes (2,097,152 bitstrings) from the 53-qubit, 20-cycle circuit, obtained by fixing 32 qubits to zero and exhausting the rest. The authors state they did not use the big-head algorithm of Pan and Zhang.
+- - Mixed single and half precision, sustained 60.4 PFLOPS at about 4% of peak efficiency.
+  - - XEB fidelity of those bitstrings: **0.741**. The Sycamore device's is **0.2%**.
+   
+    - That last pair is the fact I would put in the abstract. The classical simulator is more faithful than the machine it is racing. The ratio on offer compares a fast low-fidelity sampler with a slow high-fidelity one, and nothing in the sentence "304 seconds against 10,000 years" tells you that fidelity is the axis the comparison turns on.
+   
+  - The authors say so themselves, which is why this is a note about framing rather than about honesty: "Identifying a most fair comparison between the sampling task of a quantum computer and the simulation task on a traditional computer, is not our main focus of this work." Then, in the same section, they do the fair arithmetic anyway. One million samples at 0.2% fidelity is equivalent to 2,000 perfect samples, so scale 304 seconds by 2,000 and the same effective task takes **about 7 days** on Sunway. Their own gloss: 2,000 perfect samples with exact probabilities are "much more informative" than a million samples at 0.2%.
+- One more number to keep separate. The 1.2 EFLOPS single precision and 4.4 EFLOPS mixed precision records belong to a different, larger run entirely: a 10x10 qubit, depth 41 circuit. The Sycamore reproduction ran at 60.4 PFLOPS. Two headline numbers, two different machines doing two different jobs, in one abstract.
+The revision I would make: "304 seconds for 2^21 correlated amplitudes at 0.74 XEB, equivalent to about 7 days at Sycamore's 0.2% fidelity, against 200 seconds on the device itself." That is still a landmark result. It would also have survived the two years of classical-algorithm replies that followed without needing to be re-read.
+
+The general rule I now apply to any advantage claim, from either side: ask which sub-task, at which fidelity, against the best-standing baseline or the easiest-standing one. Whichever side is speaking tends to pick the comparison that flatters its own machine, and the fair one is usually in the body, in a single paragraph, unquoted.
+
+*Read from the full text at arXiv:2110.14502v2 (23 Nov 2021); citation, venue and page range checked against Crossref, retraction status against OpenAlex.*
+
+---
+
 ## The paid version
 
 One paper you name. I read the full text, find the route the headline number came from, price the other routes the authors report, and check the citation against Crossref, OpenAlex and PubMed for corrections and errata. Three days, delivered as a document, five dollars by card link once we agree on the paper.
