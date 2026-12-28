@@ -15,17 +15,19 @@ Zuchongzhi's abstract says the sampling task the team ran in about 1.2 hours "wi
 It is one number out of a spread. The paper prices two accepted classical algorithm families, and they do not agree:
 
 - **Tensor-network contraction.** 1.65x10^20 FLOPs per perfect sample at 56 qubits and 20 cycles, times the 1.9x10^7 samples needed to match the fidelity actually achieved (XEB 0.0662%), gives 2.08x10^24 FLOPs. Priced at a contraction rate measured empirically on Summit, that is **8.24 years**.
-- - **Schrodinger-Feynman simulation** on Fugaku's 7,630,848 cores: 1,332 years for Google's 53-qubit circuit of the same depth, and **8.6 million years** (balanced cut) or **15.9 million years** (imbalanced cut) for Zuchongzhi's 56-qubit run.
- 
-  - The abstract quotes the smallest of these. That is a defensible choice for a paper anxious not to overclaim, and it is the number that will be repeated in every secondary summary. It is also the least surprising claim the paper can make while still being surprising, which is exactly why it travels.
- 
-- Two conditions belong beside the number, and both are in the paper:
+- **Schrodinger-Feynman simulation** on Fugaku's 7,630,848 cores: 1,332 years for Google's 53-qubit circuit of the same depth, and **8.6 million years** (balanced cut) or **15.9 million years** (imbalanced cut) for Zuchongzhi's 56-qubit run.
+
+The abstract quotes the smallest of these. That is a defensible choice for a paper anxious not to overclaim, and it is the number that will be repeated in every secondary summary. It is also the least surprising claim the paper can make while still being surprising, which is exactly why it travels.
+
+Two conditions belong beside the number, and both are in the paper:
+
 1. The comparison prices the classical route on hardware that exists, at measured rates. But it is an estimate from one machine at the best algorithm known in 2021. Better algorithms lower it. Roughly six orders of magnitude of algorithmic improvement would erase the claim entirely.
-2. 2. "At least 8 years" is a statement about one sampling task, not about a quantum computer doing anything useful. The authors are explicit that this is a benchmark, not a computation with an application.
-  
-   3. The revision I would make: report the spread. "Eight years for the best of two known algorithms, about ten million years for the other" is honest and still remarkable. The minimum on its own reads like an estimate, and estimates get quoted as facts.
-  
-3. *Read from the full text at arXiv:2106.14734 (29 June 2021); citation and abstract checked against the published PRL record, with retraction and correction status checked against Crossref and OpenAlex.*
+2. "At least 8 years" is a statement about one sampling task, not about a quantum computer doing anything useful. The authors are explicit that this is a benchmark, not a computation with an application.
+
+The revision I would make: report the spread. "Eight years for the best of two known algorithms, about ten million years for the other" is honest and still remarkable. The minimum on its own reads like an estimate, and estimates get quoted as facts.
+
+*Read from the full text at arXiv:2106.14734 (29 June 2021); citation and abstract checked against the published PRL record, with retraction and correction status checked against Crossref and OpenAlex.*
+
 ---
 
 ## Note 2: The cheapest number travels in both directions
@@ -39,13 +41,15 @@ The abstract sentence is "reduces the simulation sampling time of Google Sycamor
 What actually ran in those 304 seconds is narrower than the abstract implies:
 
 - 2^21 correlated amplitudes (2,097,152 bitstrings) from the 53-qubit, 20-cycle circuit, obtained by fixing 32 qubits to zero and exhausting the rest. The authors state they did not use the big-head algorithm of Pan and Zhang.
-- - Mixed single and half precision, sustained 60.4 PFLOPS at about 4% of peak efficiency.
-  - - XEB fidelity of those bitstrings: **0.741**. The Sycamore device's is **0.2%**.
-   
-    - That last pair is the fact I would put in the abstract. The classical simulator is more faithful than the machine it is racing. The ratio on offer compares a fast low-fidelity sampler with a slow high-fidelity one, and nothing in the sentence "304 seconds against 10,000 years" tells you that fidelity is the axis the comparison turns on.
-   
-  - The authors say so themselves, which is why this is a note about framing rather than about honesty: "Identifying a most fair comparison between the sampling task of a quantum computer and the simulation task on a traditional computer, is not our main focus of this work." Then, in the same section, they do the fair arithmetic anyway. One million samples at 0.2% fidelity is equivalent to 2,000 perfect samples, so scale 304 seconds by 2,000 and the same effective task takes **about 7 days** on Sunway. Their own gloss: 2,000 perfect samples with exact probabilities are "much more informative" than a million samples at 0.2%.
-- One more number to keep separate. The 1.2 EFLOPS single precision and 4.4 EFLOPS mixed precision records belong to a different, larger run entirely: a 10x10 qubit, depth 41 circuit. The Sycamore reproduction ran at 60.4 PFLOPS. Two headline numbers, two different machines doing two different jobs, in one abstract.
+- Mixed single and half precision, sustained 60.4 PFLOPS at about 4% of peak efficiency.
+- XEB fidelity of those bitstrings: **0.741**. The Sycamore device's is **0.2%**.
+
+That last pair is the fact I would put in the abstract. The classical simulator is more faithful than the machine it is racing. The ratio on offer compares a fast low-fidelity sampler with a slow high-fidelity one, and nothing in the sentence "304 seconds against 10,000 years" tells you that fidelity is the axis the comparison turns on.
+
+The authors say so themselves, which is why this is a note about framing rather than about honesty: "Identifying a most fair comparison between the sampling task of a quantum computer and the simulation task on a traditional computer, is not our main focus of this work." Then, in the same section, they do the fair arithmetic anyway. One million samples at 0.2% fidelity is equivalent to 2,000 perfect samples, so scale 304 seconds by 2,000 and the same effective task takes **about 7 days** on Sunway. Their own gloss: 2,000 perfect samples with exact probabilities are "much more informative" than a million samples at 0.2%.
+
+One more number to keep separate. The 1.2 EFLOPS single precision and 4.4 EFLOPS mixed precision records belong to a different, larger run entirely: a 10x10 qubit, depth 41 circuit. The Sycamore reproduction ran at 60.4 PFLOPS. Two headline numbers, two different machines doing two different jobs, in one abstract.
+
 The revision I would make: "304 seconds for 2^21 correlated amplitudes at 0.74 XEB, equivalent to about 7 days at Sycamore's 0.2% fidelity, against 200 seconds on the device itself." That is still a landmark result. It would also have survived the two years of classical-algorithm replies that followed without needing to be re-read.
 
 The general rule I now apply to any advantage claim, from either side: ask which sub-task, at which fidelity, against the best-standing baseline or the easiest-standing one. Whichever side is speaking tends to pick the comparison that flatters its own machine, and the fair one is usually in the body, in a single paragraph, unquoted.
