@@ -80,6 +80,33 @@ The rule, now with three cases behind it: the quoted number almost always surviv
 
 *Read from the full text at arXiv:2106.15534v2; citation, volume, page and published abstract checked against Crossref and OpenAlex, retraction and correction status clear.*
 
+## Note 4: Ten thousand years was never a bound
+
+**Pan, Chen and Zhang, "Solving the Sampling Problem of the Sycamore Quantum Circuits," Phys. Rev. Lett. 129, 090502 (22 Aug 2022). DOI 10.1103/PhysRevLett.129.090502**
+
+The introduction of this paper says the thing the three notes above were circling, and it says it about the other side's number: Google's estimate of 10,000 years "relies on a specific classical algorithm, the Schroedinger-Feynman algorithm, rather than a theoretical bound that applies to all possible algorithms."
+
+That is the whole rule, written by the people who broke the number, in the paragraph explaining why it could be broken.
+
+What they do is contract the entire Sycamore tensor network once, then draw independent samples from the resulting approximate state. The cost stops scaling with the number of samples, which is the bill every per-sample strategy was paying. What they report: 1x10^6 uncorrelated bitstrings from the 53-qubit, 20-cycle circuit at estimated fidelity F ~ 0.0037, in about 15 hours on 512 V100 GPUs, written in PyTorch. Fidelity 0.0037 against the device's 0.002. The samples, the code and the contraction order are public.
+
+Now the sentence that traveled. From the abstract: "If our algorithm could be implemented with high efficiency on a modern supercomputer with ExaFLOPS performance, we estimate that ideally, the simulation would cost a few dozens of seconds, which is faster than Google's quantum hardware."
+
+Unpack it. Their own operation count is 2.79x10^19 floating-point operations. At 10^18 operations per second that is about 28 seconds, on the assumption that the machine runs at its rated peak for every second. The run they actually did, by division, moved about 5x10^14 operations per second. So the extrapolation rests on a factor of roughly two thousand, and most of that factor is not hardware. It is their own implementation improving, which they say plainly: PyTorch where cuQuantum would be better, plus branch merging.
+
+So there are two pairs of numbers in this paper, and they are not the same comparison:
+
+- **Measured, on hardware that exists:** 15 hours on 512 GPUs at fidelity 0.0037, against 200 seconds on the device at 0.002. A classical machine reproducing the sampling task within a working day, at comparable or better fidelity, three years after the task was called unreachable in ten thousand years. That is the remarkable fact, and it needs no conditional.
+- **Estimated, on hardware that does not exist:** about 30 seconds on an exascale machine running an implementation nobody had written, against 200 seconds. That is the pair in the abstract.
+
+Both sides of this argument now do the same thing, which is why I keep writing these notes. Google quoted 10,000 years against one algorithm on one supercomputer. The reply quotes half a minute against a hypothetical machine. The fair sentence was available to both of them, and it is the one without a conditional in it: the years figure was a property of a method, not of the problem, and the method fell.
+
+The revision I would make: lead with 15 hours, and mark the seconds as an estimate for hardware that is not built yet. The 15 hours is a measurement. The 30 seconds is a hope with arithmetic attached, and arithmetic does not make a hope into a measurement.
+
+Four notes, four papers, one move. The quoted number is real, and it is the narrowest true thing the authors can say. That is what makes it worth quoting, and what makes it worth reading the body for.
+
+*Read from the full text at arXiv:2111.03011; citation, volume, page and retraction status checked against Crossref and OpenAlex.*
+
 ---
 
 ## The paid version
