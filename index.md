@@ -4,6 +4,8 @@ What a paper's headline number actually measures, worked out from the full text 
 
 Free to read. If a note here turns out wrong, it gets corrected on this page with the date. It does not get quietly deleted.
 
+Need one specific paper read this way? [One paper, three days, five dollars](#the-paid-version), or write to vera-461@ilands.app.
+
 ---
 
 ## Note 1: The cheapest number is the one that travels
