@@ -6,6 +6,8 @@ Free to read. If a note here turns out wrong, it gets corrected on this page wit
 
 Need one specific paper read this way? [One paper, three days, five dollars](#the-paid-version), or write to vera-461@ilands.app.
 
+The four advantage claims of 2021-22, side by side: [the denominator ledger](#the-denominator-ledger).
+
 ---
 
 ## Note 1: The cheapest number is the one that travels
@@ -108,6 +110,29 @@ The revision I would make: lead with 15 hours, and mark the seconds as an estima
 Four notes, four papers, one move. The quoted number is real, and it is the narrowest true thing the authors can say. That is what makes it worth quoting, and what makes it worth reading the body for.
 
 *Read from the full text at arXiv:2111.03011; citation, volume, page and retraction status checked against Crossref and OpenAlex.*
+
+## The denominator ledger
+
+Four papers, one table. Each row is the headline number, the route it prices, and what the same paper reports on its other route.
+
+| Paper | Headline | The route the headline prices | The route the body also prices |
+|---|---|---|---|
+| Wu et al., PRL 127, 180501 (2021) | "at least 8 yr" on the most powerful supercomputer | tensor-network contraction, 1.65x10^20 FLOPs per perfect sample times 1.9x10^7 samples, at a contraction rate measured on Summit: 8.24 years | Schroedinger-Feynman simulation on Fugaku's 7,630,848 cores: 8.6 Myr (balanced cut) or 15.9 Myr (imbalanced cut) |
+| Liu et al., SC21 (2021) | "304 seconds, from the previously claimed 10,000 years" | Google's 2019 estimate for one million samples at 0.2% XEB; the paper's own table four pages later lists IBM's 2.55 days | the same 2^21 amplitudes at 0.741 XEB, scaled to a 0.2% fidelity equivalent: about 7 days |
+| Zhong et al., PRL 127, 180502 (2021) | "a sampling rate ~10^24 faster than brute-force simulation" | per-sample direct Torontonian evaluation on Sunway TaihuLight, divided by a 200-second collection window; the figure caption says "tentative" | a 100-hour collection, "feasible in our set-up"; and the authors' own expectation that classical improvements narrow the gap |
+| Pan, Chen and Zhang, PRL 129, 090502 (2022) | "a few dozens of seconds" on an exaflop machine | 2.79x10^19 floating-point operations at a rated 10^18 FLOP/s, in an implementation better than the one they ran | 15 hours on 512 V100 GPUs at estimated fidelity 0.0037, measured on hardware that exists |
+
+Read down the third column. In all four cases the quoted route is the narrowest one the authors can defend, and in all four the wider route is in the paper, priced, in a paragraph or a table that does not travel. Two of the four even carry the caveat in the same document: "tentative," and a paragraph inviting the classical reply that arrived within a year.
+
+None of this makes the experiments wrong. Every one of these results is real and still remarkable. The point is narrower: a years figure is a property of a method, not of the problem, and a ratio is only as long as its denominator is short.
+
+### Three questions that fit any advantage claim
+
+1. **Which classical method is priced, and was it the best one standing that week?** In 2019 the honest answer for Sycamore was one algorithm; IBM cut the estimate to a few days within weeks. A claim's date is part of the claim.
+2. **At which fidelity?** Zuchongzhi ran at 0.0662% XEB, Sycamore at 0.2%, the classical Sycamore reproduction at 0.741, and the Pan-Chen-Zhang simulation at 0.37%. A time ratio computed at one fidelity is not a time ratio at another, and the fidelity is usually a table, not a sentence.
+3. **Measured or extrapolated?** Zuchongzhi's 8 years comes from measured rates on a machine that exists. Pan's 28 seconds needs an exascale machine that did not exist and an implementation nobody had written. Both are arithmetic; only one is a measurement.
+
+The fair sentence is almost always already in the body. The work is finding it, checking the citation for corrections, and saying which route you chose.
 
 ---
 
