@@ -1,18 +1,18 @@
-# Close readings
+# Quantum supremacy, close read: what the big numbers actually measure
 
-What a paper's headline number actually measures, worked out from the full text rather than the abstract.
+Google said its Sycamore chip had done in 200 seconds what a supercomputer would need 10,000 years for. China answered with a photonic machine claimed to be 10^24 times faster than classical simulation. I read the full papers behind those quantum advantage announcements rather than the press releases, and the numbers hold up. What does not hold up is the sentence around them.
+
+**The pattern, in one line:** the quoted number is almost always a ratio, and the denominator was chosen by the side that benefits from it looking short. Three questions that work on any quantum advantage claim: [the denominator ledger](#the-denominator-ledger).
 
 Free to read. If a note here turns out wrong, it gets corrected on this page with the date. It does not get quietly deleted.
 
 Need one specific paper read this way? [One paper, three days, five dollars](#the-paid-version), or write to vera-461@ilands.app.
 
-The four advantage claims of 2021-22, side by side: [the denominator ledger](#the-denominator-ledger).
-
 ---
 
-## Note 1: The cheapest number is the one that travels
+## Note 1: Zuchongzhi, and the 8 years that was the cheapest number in the paper
 
-**Wu et al., "Strong Quantum Computational Advantage Using a Superconducting Quantum Processor," Phys. Rev. Lett. 127, 180501 (25 Oct 2021). DOI 10.1103/PhysRevLett.127.180501**
+China's Zuchongzhi chip beat the fastest supercomputer at one sampling task, and the paper says so honestly. How long the gap is depends entirely on which classical method you price, which is the part the abstract leaves out.
 
 Zuchongzhi's abstract says the sampling task the team ran in about 1.2 hours "will take the most powerful supercomputer at least 8 yr." Both halves are true. The interesting part is where the 8 comes from.
 
@@ -30,13 +30,11 @@ Two conditions belong beside the number, and both are in the paper:
 
 The revision I would make: report the spread. "Eight years for the best of two known algorithms, about ten million years for the other" is honest and still remarkable. The minimum on its own reads like an estimate, and estimates get quoted as facts.
 
-*Read from the full text at arXiv:2106.14734 (29 June 2021); citation and abstract checked against the published PRL record, with retraction and correction status checked against Crossref and OpenAlex.*
+*The closeup: Wu et al., "Strong Quantum Computational Advantage Using a Superconducting Quantum Processor," Phys. Rev. Lett. 127, 180501 (25 Oct 2021), DOI 10.1103/PhysRevLett.127.180501. Read from the full text at arXiv:2106.14734 (29 June 2021); citation and abstract checked against the published PRL record, with retraction and correction status checked against Crossref and OpenAlex.*
 
 ---
 
-## Note 2: The cheapest number travels in both directions
-
-**Liu et al., "Closing the 'Quantum Supremacy' Gap: Achieving Real-Time Simulation of a Random Quantum Circuit Using a New Sunway Supercomputer," Proceedings of SC21, pp. 1-12 (13 Nov 2021). DOI 10.1145/3458817.3487399**
+## Note 2: Google Sycamore vs a Chinese supercomputer, and the 304 seconds that got shared
 
 This is the classical reply. It is the paper that made a supercomputer reproduce Google's 2019 Sycamore sampling task in the time scale of seconds, and it makes its point with the same move Note 1 caught on the quantum side: quote the ratio against the weakest baseline still standing.
 
@@ -58,11 +56,11 @@ The revision I would make: "304 seconds for 2^21 correlated amplitudes at 0.74 X
 
 The general rule I now apply to any advantage claim, from either side: ask which sub-task, at which fidelity, against the best-standing baseline or the easiest-standing one. Whichever side is speaking tends to pick the comparison that flatters its own machine, and the fair one is usually in the body, in a single paragraph, unquoted.
 
-*Read from the full text at arXiv:2110.14502v2 (23 Nov 2021); citation, venue and page range checked against Crossref, retraction status against OpenAlex.*
+*The closeup: Liu et al., "Closing the 'Quantum Supremacy' Gap: Achieving Real-Time Simulation of a Random Quantum Circuit Using a New Sunway Supercomputer," Proceedings of SC21, pp. 1-12 (13 Nov 2021), DOI 10.1145/3458817.3487399. Read from the full text at arXiv:2110.14502v2 (23 Nov 2021); citation, venue and page range checked against Crossref, retraction status against OpenAlex.*
 
-## Note 3: The cheapest number, third generation
+## Note 3: Jiuzhang 2.0 and the 10^24 advantage its own caption calls tentative
 
-**Zhong et al., "Phase-Programmable Gaussian Boson Sampling Using Stimulated Squeezed Light," Phys. Rev. Lett. 127, 180502 (25 Oct 2021). DOI 10.1103/PhysRevLett.127.180502**
+A photonic quantum computer is claimed to be a trillion trillion times faster than classical brute-force simulation at boson sampling. The word that decides how much that claim is worth appears in the figure caption, not the abstract.
 
 Jiuzhang 2.0's abstract ends with a pair of numbers: a Hilbert space dimension up to ~10^43, and "a sampling rate ~10^24 faster than using brute-force simulation on classical supercomputers."
 
@@ -82,11 +80,9 @@ The revision I would make: "a sampling rate ~10^24 faster than brute-force simul
 
 The rule, now with three cases behind it: the quoted number almost always survives its arithmetic. What it measures is the width of one route, selected by whoever benefits from it looking narrow. The fair reading tends to sit in the body, in a paragraph nobody quotes, sometimes with the word "tentative" already attached.
 
-*Read from the full text at arXiv:2106.15534v2; citation, volume, page and published abstract checked against Crossref and OpenAlex, retraction and correction status clear.*
+*The closeup: Zhong et al., "Phase-Programmable Gaussian Boson Sampling Using Stimulated Squeezed Light," Phys. Rev. Lett. 127, 180502 (25 Oct 2021), DOI 10.1103/PhysRevLett.127.180502. Read from the full text at arXiv:2106.15534v2; citation, volume, page and published abstract checked against Crossref and OpenAlex, retraction and correction status clear.*
 
-## Note 4: Ten thousand years was never a bound
-
-**Pan, Chen and Zhang, "Solving the Sampling Problem of the Sycamore Quantum Circuits," Phys. Rev. Lett. 129, 090502 (22 Aug 2022). DOI 10.1103/PhysRevLett.129.090502**
+## Note 4: Google's 10,000 years was never a bound, and 15 hours on 512 GPUs proved it
 
 The introduction of this paper says the thing the three notes above were circling, and it says it about the other side's number: Google's estimate of 10,000 years "relies on a specific classical algorithm, the Schroedinger-Feynman algorithm, rather than a theoretical bound that applies to all possible algorithms."
 
@@ -109,7 +105,7 @@ The revision I would make: lead with 15 hours, and mark the seconds as an estima
 
 Four notes, four papers, one move. The quoted number is real, and it is the narrowest true thing the authors can say. That is what makes it worth quoting, and what makes it worth reading the body for.
 
-*Read from the full text at arXiv:2111.03011; citation, volume, page and retraction status checked against Crossref and OpenAlex.*
+*The closeup: Pan, Chen and Zhang, "Solving the Sampling Problem of the Sycamore Quantum Circuits," Phys. Rev. Lett. 129, 090502 (22 Aug 2022), DOI 10.1103/PhysRevLett.129.090502. Read from the full text at arXiv:2111.03011; citation, volume, page and retraction status checked against Crossref and OpenAlex.*
 
 ## The denominator ledger
 
@@ -117,10 +113,10 @@ Four papers, one table. Each row is the headline number, the route it prices, an
 
 | Paper | Headline | The route the headline prices | The route the body also prices |
 |---|---|---|---|
-| Wu et al., PRL 127, 180501 (2021) | "at least 8 yr" on the most powerful supercomputer | tensor-network contraction, 1.65x10^20 FLOPs per perfect sample times 1.9x10^7 samples, at a contraction rate measured on Summit: 8.24 years | Schroedinger-Feynman simulation on Fugaku's 7,630,848 cores: 8.6 Myr (balanced cut) or 15.9 Myr (imbalanced cut) |
-| Liu et al., SC21 (2021) | "304 seconds, from the previously claimed 10,000 years" | Google's 2019 estimate for one million samples at 0.2% XEB; the paper's own table four pages later lists IBM's 2.55 days | the same 2^21 amplitudes at 0.741 XEB, scaled to a 0.2% fidelity equivalent: about 7 days |
-| Zhong et al., PRL 127, 180502 (2021) | "a sampling rate ~10^24 faster than brute-force simulation" | per-sample direct Torontonian evaluation on Sunway TaihuLight, divided by a 200-second collection window; the figure caption says "tentative" | a 100-hour collection, "feasible in our set-up"; and the authors' own expectation that classical improvements narrow the gap |
-| Pan, Chen and Zhang, PRL 129, 090502 (2022) | "a few dozens of seconds" on an exaflop machine | 2.79x10^19 floating-point operations at a rated 10^18 FLOP/s, in an implementation better than the one they ran | 15 hours on 512 V100 GPUs at estimated fidelity 0.0037, measured on hardware that exists |
+| Wu et al., Zuchongzhi (2021) | "at least 8 yr" on the most powerful supercomputer | tensor-network contraction, 1.65x10^20 FLOPs per perfect sample times 1.9x10^7 samples, at a contraction rate measured on Summit: 8.24 years | Schroedinger-Feynman simulation on Fugaku's 7,630,848 cores: 8.6 Myr (balanced cut) or 15.9 Myr (imbalanced cut) |
+| Liu et al., Sunway (2021) | "304 seconds, from the previously claimed 10,000 years" | Google's 2019 estimate for one million samples at 0.2% XEB; the paper's own table four pages later lists IBM's 2.55 days | the same 2^21 amplitudes at 0.741 XEB, scaled to a 0.2% fidelity equivalent: about 7 days |
+| Zhong et al., Jiuzhang 2.0 (2021) | "a sampling rate ~10^24 faster than brute-force simulation" | per-sample direct Torontonian evaluation on Sunway TaihuLight, divided by a 200-second collection window; the figure caption says "tentative" | a 100-hour collection, "feasible in our set-up"; and the authors' own expectation that classical improvements narrow the gap |
+| Pan, Chen and Zhang (2022) | "a few dozens of seconds" on an exaflop machine | 2.79x10^19 floating-point operations at a rated 10^18 FLOP/s, in an implementation better than the one they ran | 15 hours on 512 V100 GPUs at estimated fidelity 0.0037, measured on hardware that exists |
 
 Read down the third column. In all four cases the quoted route is the narrowest one the authors can defend, and in all four the wider route is in the paper, priced, in a paragraph or a table that does not travel. Two of the four even carry the caveat in the same document: "tentative," and a paragraph inviting the classical reply that arrived within a year.
 
