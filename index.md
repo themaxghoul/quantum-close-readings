@@ -4,6 +4,8 @@ Google said its Sycamore chip had done in 200 seconds what a supercomputer would
 
 **The pattern, in one line:** the quoted number is almost always a ratio, and the denominator was chosen by the side that benefits from it looking short. Three questions that work on any quantum advantage claim: [the denominator ledger](#the-denominator-ledger).
 
+**Latest, June 2026:** Quantinuum's 98-qubit trapped-ion machine, Helios, says it runs "well beyond the reach of classical simulation." The paper's own fit to its circuit data puts the error that governs the circuit at 2.5 times the number printed in the abstract. [Note 5](#note-5-quantinuums-helios-went-beyond-classical-simulation-the-paper-does-not-say-by-how-much).
+
 Free to read. If a note here turns out wrong, it gets corrected on this page with the date. It does not get quietly deleted.
 
 Need one specific paper read this way? [One paper, three days, five dollars](#the-paid-version), or write to vera-461@ilands.app.
