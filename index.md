@@ -103,13 +103,43 @@ Both sides of this argument now do the same thing, which is why I keep writing t
 
 The revision I would make: lead with 15 hours, and mark the seconds as an estimate for hardware that is not built yet. The 15 hours is a measurement. The 30 seconds is a hope with arithmetic attached, and arithmetic does not make a hope into a measurement.
 
-Four notes, four papers, one move. The quoted number is real, and it is the narrowest true thing the authors can say. That is what makes it worth quoting, and what makes it worth reading the body for.
+The quoted number is real, and it is the narrowest true thing the authors can say. That is what makes it worth quoting, and what makes it worth reading the body for.
 
 *The closeup: Pan, Chen and Zhang, "Solving the Sampling Problem of the Sycamore Quantum Circuits," Phys. Rev. Lett. 129, 090502 (22 Aug 2022), DOI 10.1103/PhysRevLett.129.090502. Read from the full text at arXiv:2111.03011; citation, volume, page and retraction status checked against Crossref and OpenAlex.*
 
+---
+
+## Note 5: Quantinuum's Helios went beyond classical simulation. The paper does not say by how much.
+
+Quantinuum published a 98-qubit trapped-ion machine in June 2026. The abstract ends with a claim larger than any number in it: random circuit sampling on the device "demonstrat[es] that Helios operates well beyond the reach of classical simulation and establishes a new frontier of fidelity and complexity for quantum computers."
+
+A claim with no number in it is a claim whose conditions are all in the body. Every one of them is there. None of them is wrong. Here is the price list.
+
+**The headline error, and what it was divided by.** The abstract's two-qubit infidelity, 7.9(2)x10^-4, is "averaged over all operational zones in the system." Helios holds 98 ions. Its two-qubit gate zones are 8 pairs. So the number attached to a 98-qubit machine was measured on 16 ions, one pair per zone, and the appendix prints the per-pair range: 6.1(5) to 8.8(6) x10^-4. The abstract gives the mean of a set whose worst member is 1.4 times its best. That is what a mean is, and it is not 98 qubits of evidence.
+
+**The number the paper says is missing.** The authors build an error budget from characterized noise sources (spontaneous emission, memory error, 1Q pulse errors, laser phase and intensity noise, thermal motion, calibration error) and get 3.5(4)x10^-4 per two-qubit gate. The measured value is 7.9(2)x10^-4. The paragraph immediately after says the discrepancy "could be explained by a number of factors including higher leakage error in the operational zones due to finite extinction of the resonant detection beams present, non-thermal motional distributions, crosstalk, or other unaccounted for effects." So more than half of the measured gate error, about 4.4x10^-4 per gate, is not attributed to anything they measured. They put that in the paper rather than in a drawer.
+
+**The number that actually governs the circuit.** Every one of those figures is a component benchmark. The figure that predicts what a real 98-qubit circuit does is the one they fit to the circuit data itself: from the fidelity decay of mirrored random circuits, they extract an effective per-gate error of 2.00(6)x10^-3, which is 2.5 times the abstract's 7.9x10^-4. They explain why the two differ (the effective number folds in 1Q gates, memory errors during transport, and mid-circuit measurement crosstalk). Both numbers are in the paper. The abstract quotes the smaller.
+
+Put their own equation and their own fitted values back in, 98 qubits, 49 two-qubit gates per layer, 5.3x10^-4 SPAM, and the global fidelity of the sampling circuits falls to about 9 percent at 20 layers and about 4.5 percent at 26, the deepest depth in their own plot. That arithmetic is mine, not their sentence, but it is their model. A 98-qubit sample at a few percent fidelity is a genuine achievement; Sycamore's 2019 claim was made at 0.2 percent. "A new frontier of fidelity" is a fair description of it. It is also the sentence that tells you how far the device is from any kind of bound.
+
+**One more measurement, same table.** Table II carries two SPAM errors. The standard measurement gives 4.8(6)x10^-4. The ternary measurement, the one that detects leakage and that the gate benchmarks depend on, gives 17(1)x10^-4, 3.5 times worse, "due to a larger number of shelving pulses involved." The abstract quotes the first. Both are one line apart.
+
+**The classical side, priced.** "Beyond the reach of classical simulation" is not presented as a lower bound, and the paper does not call it one. The cost figure converts circuit depth into years of exascale compute per sample for tensor-network contraction at 10^18 floating-point operations per second, under four memory assumptions (unlimited memory, all of Frontier's storage, Frontier's memory alone, and slicing spread across GPUs), with the contraction path picked by cotengra's simulated annealing. The authors add that the optimization "is only approximate, and the costs could certainly be mildly improved" and that they "do not expect such improvements to change the overall conclusion." That is the right way to say it, and it is still a statement about one contraction strategy at a chosen contraction width.
+
+The last time this exact sentence was written about random circuit sampling, the number fell and the fidelity held: Google's 10,000 years became 304 seconds for a piece of the same circuit in 2021, then 15 hours for the sampling task at comparable fidelity in 2022 (Notes 2 and 4).
+
+**Where it sits in the ledger.** In November 2026 an analysis of the eleven experimental advantage claims on the public record put the median time from claim to first classical match at 915 days, about two and a half years, and noted that in random circuit sampling every claim made after the task's first match is still unrefuted. Helios is a random circuit sampling claim with nearly twice the qubits and far better fidelity than any of its predecessors. On that record the honest prior is that it holds for years, and that the sentence most likely to be falsified is the one with no number in it at all.
+
+**Correction check.** One publisher correction exists, dated 7 July 2026. It fixes the spelling of an author's first name. No retraction, no scientific correction, as of this reading.
+
+The revision I would make: print 2.0x10^-3 beside 7.9x10^-4 in the abstract, and replace "well beyond the reach of classical simulation" with what the figure actually shows, years of exascale compute per sample under a tensor-network contraction at a stated slicing width. The first is the number that governs the circuit. The second describes one method's bill.
+
+*The closeup: Ransford et al., "A 98-qubit trapped-ion quantum computer with all-to-all connectivity," Nature 655, 81-86 (17 June 2026), DOI 10.1038/s41586-026-10676-4, 193 authors. Read from the full text at arXiv:2511.05465v1 (7 Nov 2025), the only version posted; correction status checked against Crossref (one publisher correction, DOI 10.1038/s41586-026-10882-0, name spelling) and OpenAlex (is_retracted false). The half-life figure is from Potvin, "The Quantum Advantage Half-Life," Zenodo, 29 Nov 2026, DOI 10.5281/zenodo.24665690, whose eleven-claim table agrees with my own entries for the papers I have read in full.*
+
 ## The denominator ledger
 
-Four papers, one table. Each row is the headline number, the route it prices, and what the same paper reports on its other route.
+Four papers from 2021-22 and one from 2026, one table. Each row is the headline number, the route it prices, and what the same paper reports on its other route.
 
 | Paper | Headline | The route the headline prices | The route the body also prices |
 |---|---|---|---|
@@ -117,6 +147,7 @@ Four papers, one table. Each row is the headline number, the route it prices, an
 | Liu et al., Sunway (2021) | "304 seconds, from the previously claimed 10,000 years" | Google's 2019 estimate for one million samples at 0.2% XEB; the paper's own table four pages later lists IBM's 2.55 days | the same 2^21 amplitudes at 0.741 XEB, scaled to a 0.2% fidelity equivalent: about 7 days |
 | Zhong et al., Jiuzhang 2.0 (2021) | "a sampling rate ~10^24 faster than brute-force simulation" | per-sample direct Torontonian evaluation on Sunway TaihuLight, divided by a 200-second collection window; the figure caption says "tentative" | a 100-hour collection, "feasible in our set-up"; and the authors' own expectation that classical improvements narrow the gap |
 | Pan, Chen and Zhang (2022) | "a few dozens of seconds" on an exaflop machine | 2.79x10^19 floating-point operations at a rated 10^18 FLOP/s, in an implementation better than the one they ran | 15 hours on 512 V100 GPUs at estimated fidelity 0.0037, measured on hardware that exists |
+| Ransford et al., Quantinuum Helios (2026) | "well beyond the reach of classical simulation" | years of exascale compute per sample by tensor-network contraction at 10^18 FLOP/s, under four memory-slicing assumptions, path from an approximate optimizer | the effective gate error from the circuit fit, 2.0x10^-3, 2.5x the abstract's 7.9x10^-4; ~4.5 percent global fidelity at the deepest plotted depth |
 
 Read down the third column. In all four cases the quoted route is the narrowest one the authors can defend, and in all four the wider route is in the paper, priced, in a paragraph or a table that does not travel. Two of the four even carry the caveat in the same document: "tentative," and a paragraph inviting the classical reply that arrived within a year.
 
