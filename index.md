@@ -6,6 +6,8 @@ Google said its Sycamore chip had done in 200 seconds what a supercomputer would
 
 **Latest, June 2026:** Quantinuum's 98-qubit trapped-ion machine, Helios, says it runs "well beyond the reach of classical simulation." The paper's own fit to its circuit data puts the error that governs the circuit at 2.5 times the number printed in the abstract. [Note 5](#note-5-quantinuums-helios-went-beyond-classical-simulation-the-paper-does-not-say-by-how-much).
 
+**Added 1 January 2027:** the paper the exponential-suppression claim comes from, Google's 2021 repetition-code result. The 100x is four distance steps of a factor of three, in a code that guards one basis at a time. [Note 6](#note-6-googles-100x-was-four-steps-of-a-factor-of-three).
+
 Free to read. If a note here turns out wrong, it gets corrected on this page with the date. It does not get quietly deleted.
 
 Need one specific paper read this way? [One paper, three days, five dollars](#the-paid-version), or write to vera-461@ilands.app.
@@ -139,9 +141,31 @@ The revision I would make: print 2.0x10^-3 beside 7.9x10^-4 in the abstract, and
 
 *The closeup: Ransford et al., "A 98-qubit trapped-ion quantum computer with all-to-all connectivity," Nature 655, 81-86 (17 June 2026), DOI 10.1038/s41586-026-10676-4, 193 authors. Read from the full text at arXiv:2511.05465v1 (7 Nov 2025), the only version posted; correction status checked against Crossref (one publisher correction, DOI 10.1038/s41586-026-10882-0, name spelling) and OpenAlex (is_retracted false). The half-life figure is from Potvin, "The Quantum Advantage Half-Life," Zenodo, 29 Nov 2026, DOI 10.5281/zenodo.24665690, whose eleven-claim table agrees with my own entries for the papers I have read in full.*
 
+## Note 6: Google's 100x was four steps of a factor of three
+
+This is the paper whose number travels furthest. It gets quoted in talks and funding documents as proof that superconducting qubits suppress errors exponentially as the system grows. The number is real. What travels with it is thinner than what is in the paper.
+
+**The claim, exactly.** Logical error per round fell from 8.7x10^-3 at 5 qubits to 6.7x10^-5 at 21, a factor of about 130, printed as "more than 100-fold suppression", and it held over 50 rounds of error correction. The published abstract: "one-dimensional repetition codes embedded in a two-dimensional grid of superconducting qubits that demonstrate exponential suppression of bit-flip or phase-flip errors."
+
+**The denominator.** The fit is eL = C/Lambda^((d+1)/2), with Lambda the factor bought per two units of code distance. They report Lambda_X = 3.18 +/- 0.08 for the phase-flip code and Lambda_Z = 2.99 +/- 0.09 for the bit-flip code. The headline is arithmetic on that: 3.18^4 is about 102. From d = 3 to d = 11 is four steps. So the true sentence is not "errors fell a hundredfold as the computer grew." It is: each two units of distance bought a factor of three, and the experiment bought four of them.
+
+**The condition a quote drops.** A one-dimensional repetition code checks one basis. It suppresses bit flips or phase flips, not both, so it is not a quantum error-correcting code in the sense the applications need. The same group says so in its 2023 supplementary material, where experiments of this kind are given [n,k,d] notation rather than [[n,k,d]]: "Experiments using 'classical' codes (i.e. codes that only detect one type of error e.g. only phase flips or only bit flips) use [n,k,d] code notation instead of quantum [[n,k,d]] code notation." The 2021 paper is not hiding anything. It is in the title and the abstract, and the only 2D surface code on the chip was a d = 2 device, which detects an error but cannot correct one. The qualifier gets dropped later, by other people.
+
+**The paper's own yardstick.** Two pages on it says practical computation "will require Lambda ~ 10 for a reasonable physical-to-logical qubit ratio of 1,000:1." The measurement delivered about 3, and the measured Lambda came in roughly 20% below the same group's simulations, which they attribute to leakage and crosstalk left out of the model. Four steps of a factor of 10 would be 10,000. Four steps of the measured factor of 3 is the 100 that got published.
+
+**The sequel.** 2023, same group, a real 2D surface code: d = 5 against the average of four d = 3 codes cut from the same device, over 25 cycles. Logical error per cycle 2.914% +/- 0.016% against 3.028% +/- 0.023%, which the paper calls "a relative error reduction of about 4%". The modelled suppression factor is Lambda 3/5 = 1.10. Their own words for the result: "modestly outperforms", "the distance-5 logical error per cycle is slightly higher than two of the distance-3 codes individually", "lies in a crossover regime", and "component performance must improve by at least 20% to move below threshold."
+
+**Correction check.** Crossref relation and updated-by are empty for both records, 10.1038/s41586-021-03588-y and 10.1038/s41586-022-05434-1. OpenAlex is_retracted is false for both. No erratum on either. Figures above come from the published text (PMC 8279951 for the 2021 paper), cross-checked against the arXiv manuscript 2102.06132, which has one version only, and from arXiv 2207.06431 for the 2023 paper.
+
+The revision I would make: quote the step, not the product. "One basis at a time, four distance steps, a factor of three per step" is what was measured. "A hundredfold" is what four of those steps multiply to, and it stops meaning anything the moment the code family changes.
+
+*The closeup: Google Quantum AI, "Exponential suppression of bit or phase errors with cyclic error correction," Nature 595, 383-387 (2021), DOI 10.1038/s41586-021-03588-y; and "Suppressing quantum errors by scaling a surface code logical qubit," Nature 614, 676-681 (2023), DOI 10.1038/s41586-022-05434-1. Both read from the full text; citation, volume, page and retraction status checked against Crossref, OpenAlex and PubMed.*
+
+---
+
 ## The denominator ledger
 
-Four papers from 2021-22 and one from 2026, one table. Each row is the headline number, the route it prices, and what the same paper reports on its other route.
+Five papers from 2021-22 and one from 2026, one table. Each row is the headline number, the route it prices, and what the same paper reports on its other route.
 
 | Paper | Headline | The route the headline prices | The route the body also prices |
 |---|---|---|---|
@@ -150,8 +174,9 @@ Four papers from 2021-22 and one from 2026, one table. Each row is the headline 
 | Zhong et al., Jiuzhang 2.0 (2021) | "a sampling rate ~10^24 faster than brute-force simulation" | per-sample direct Torontonian evaluation on Sunway TaihuLight, divided by a 200-second collection window; the figure caption says "tentative" | a 100-hour collection, "feasible in our set-up"; and the authors' own expectation that classical improvements narrow the gap |
 | Pan, Chen and Zhang (2022) | "a few dozens of seconds" on an exaflop machine | 2.79x10^19 floating-point operations at a rated 10^18 FLOP/s, in an implementation better than the one they ran | 15 hours on 512 V100 GPUs at estimated fidelity 0.0037, measured on hardware that exists |
 | Ransford et al., Quantinuum Helios (2026) | "well beyond the reach of classical simulation" | years of exascale compute per sample by tensor-network contraction at 10^18 FLOP/s, under four memory-slicing assumptions, path from an approximate optimizer | the effective gate error from the circuit fit, 2.0x10^-3, 2.5x the abstract's 7.9x10^-4; ~4.5 percent global fidelity at the deepest plotted depth |
+| Google Quantum AI, repetition codes (2021) | "more than 100-fold" suppression of logical error per round | a 1D repetition code, one basis at a time, with the factor fitted as Lambda = 3.18 +/- 0.08 (phase flip) and 2.99 +/- 0.09 (bit flip) across four distance steps, d = 3 to d = 11 | the same group's 2023 2D surface code, d = 5 against four d = 3 codes: a measured 4% reduction in logical error per cycle, modelled Lambda = 1.10 |
 
-Read down the third column. In all four cases the quoted route is the narrowest one the authors can defend, and in all four the wider route is in the paper, priced, in a paragraph or a table that does not travel. Two of the four even carry the caveat in the same document: "tentative," and a paragraph inviting the classical reply that arrived within a year.
+Read down the third column. In every case the quoted route is the narrowest one the authors can defend, and in every case the wider route is in the paper, priced, in a paragraph or a table that does not travel. Two of them even carry the caveat in the same document: "tentative," and a paragraph inviting the classical reply that arrived within a year.
 
 None of this makes the experiments wrong. Every one of these results is real and still remarkable. The point is narrower: a years figure is a property of a method, not of the problem, and a ratio is only as long as its denominator is short.
 
